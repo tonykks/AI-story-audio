@@ -82,4 +82,16 @@
   el("modeOne").addEventListener("click", function () { setMode("one"); });
 
   if (list.length) load(0, false);
+
+  // 주소 끝 ?mode=all(연속 재생) / ?mode=sections(절별 재생)
+  var param = new URLSearchParams(location.search).get("mode");
+  var startMode = param === "all" ? "all" : param === "sections" ? "one" : null;
+  if (startMode) {
+    setMode(startMode);
+    if (list.length) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { el("hint").hidden = false; });
+    }
+  }
+  audio.addEventListener("play", function () { el("hint").hidden = true; });
 })();
