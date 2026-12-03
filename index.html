@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 이야기 듣기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1 class="title">AI 이야기 듣기</h1>
+
+  <section class="now">
+    <div class="now-label" id="nowLabel">-</div>
+    <div class="now-title" id="nowTitle">절을 골라 주세요</div>
+    <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="재생 위치">
+    <div class="time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    <div class="controls">
+      <button id="prev" class="btn" aria-label="이전 절">⏮</button>
+      <button id="play" class="btn btn-main" aria-label="재생">▶</button>
+      <button id="next" class="btn" aria-label="다음 절">⏭</button>
+    </div>
+    <div class="modes" role="group" aria-label="재생 방식">
+      <button id="modeAll" class="mode on" aria-pressed="true">연속 재생</button>
+      <button id="modeOne" class="mode" aria-pressed="false">절별 재생</button>
+    </div>
+  </section>
+
+  <ol class="list" id="list"></ol>
+  <audio id="audio" preload="metadata"></audio>
+</main>
+<script src="playlist.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
