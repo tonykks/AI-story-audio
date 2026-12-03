@@ -94,4 +94,23 @@
     }
   }
   audio.addEventListener("play", function () { el("hint").hidden = true; });
+
+  // 어두운 화면: AI 시대 사이트와 같은 저장 키를 써서 설정을 함께 쓴다
+  var THEME_KEY = "ai-story-theme";
+  var themeBtn = el("themeToggle");
+  function applyTheme(isDark) {
+    document.body.classList.toggle("dark", isDark);
+    if (themeBtn) {
+      themeBtn.textContent = isDark ? "☀️ 밝은 화면" : "🌙 어두운 화면";
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+    }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+  applyTheme(saved === "dark");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var next = !document.body.classList.contains("dark");
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next ? "dark" : "light"); } catch (e) {}
+  });
 })();

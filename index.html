@@ -3,34 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 이야기 듣기</title>
-<link rel="stylesheet" href="style.css">
+<title>AI 시대 · 팟캐스트</title>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+<header class="site-header">
+  <div class="header-brand">
+    <a href="https://tonykks.github.io/AI-story/share.html" class="header-avatar" aria-label="사이트 소개 및 공유 QR 페이지"><img src="https://tonykks.github.io/AI-story/avatar.jpg" alt="강연자 프로필"></a>
+    <div class="header-title-wrap">
+      <p class="header-title"><a href="https://tonykks.github.io/AI-story/index.html">AI 시대 · 팟캐스트</a></p>
+      <p class="header-sub">시점과 인과관계로 읽는 전체 연대기를 소리로</p>
+    </div>
+  </div>
+  <nav class="header-controls" aria-label="주요 페이지 이동">
+    <a href="https://tonykks.github.io/AI-story/index.html" class="nav-pill">🏠 요약 카드</a>
+    <a href="https://tonykks.github.io/AI-story/script-1.html" class="nav-pill">📖 전체 이야기</a>
+    <a href="./" class="nav-pill active" aria-current="page">🎧 팟캐스트로 듣기</a>
+    <a href="https://tonykks.github.io/AI-story/models.html" class="nav-pill">🤖 모델 계보</a>
+    <a href="https://tonykks.github.io/AI-story/people.html" class="nav-pill">👤 인물 도감</a>
+    <a href="https://tonykks.github.io/AI-story/transformer.html" class="nav-pill">⚙️ 트랜스포머 원리</a>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="화면 테마 전환">🌙 어두운 화면</button>
+  </nav>
+</header>
+
 <main class="wrap">
-  <h1 class="title">AI 이야기 듣기</h1>
+  <a href="https://tonykks.github.io/AI-story/index.html" class="back-link">← 요약 카드 화면으로 돌아가기</a>
+  <h1 class="title">전체 이야기를 소리로 듣기</h1>
+  <p class="lead">머리말부터 보너스 예측까지 아홉 편, 약 2시간 43분의 대화로 풀었습니다.</p>
 
-  <section class="now">
-    <div class="now-label" id="nowLabel">-</div>
-    <div class="now-title" id="nowTitle">절을 골라 주세요</div>
-    <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="재생 위치">
-    <div class="time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
-    <p class="hint" id="hint" hidden>재생 버튼을 눌러 주세요</p>
-    <div class="controls">
-      <button id="prev" class="btn" aria-label="이전 절">⏮</button>
-      <button id="play" class="btn btn-main" aria-label="재생">▶</button>
-      <button id="next" class="btn" aria-label="다음 절">⏭</button>
-    </div>
-    <div class="modes" role="group" aria-label="재생 방식">
-      <button id="modeAll" class="mode on" aria-pressed="true">연속 재생</button>
-      <button id="modeOne" class="mode" aria-pressed="false">절별 재생</button>
-    </div>
-  </section>
+  <div class="layout">
+    <section class="now" aria-label="플레이어">
+      <div class="now-label" id="nowLabel">-</div>
+      <div class="now-title" id="nowTitle">절을 골라 주세요</div>
+      <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="재생 위치">
+      <div class="time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+      <p class="hint" id="hint" hidden>재생 버튼을 눌러 주세요</p>
+      <div class="controls">
+        <button id="prev" class="btn" aria-label="이전 절">⏮</button>
+        <button id="play" class="btn btn-main" aria-label="재생">▶</button>
+        <button id="next" class="btn" aria-label="다음 절">⏭</button>
+      </div>
+      <div class="modes" role="group" aria-label="재생 방식">
+        <button id="modeAll" class="mode on" aria-pressed="true">연속 재생</button>
+        <button id="modeOne" class="mode" aria-pressed="false">절별 재생</button>
+      </div>
+    </section>
 
-  <ol class="list" id="list"></ol>
+    <ol class="list" id="list" aria-label="아홉 편 목록"></ol>
+  </div>
   <audio id="audio" preload="metadata"></audio>
 </main>
 <script src="playlist.js"></script>
-<script src="player.js?v=2"></script>
+<script src="player.js?v=3"></script>
 </body>
 </html>
