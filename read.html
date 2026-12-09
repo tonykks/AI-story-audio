@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 시대 · 낭독</title>
 <link rel="stylesheet" href="style.css?v=3">
+<style>
+/* 낭독 화면 전용: 목록 제목이 길어 두 줄로 접혀도 넓은 화면에서 한 화면에 들어가도록 줄 간격만 줄인다 */
+@media (min-width: 901px) { .item .ttl { line-height: 1.25; } }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -33,7 +37,7 @@
 
   <div class="layout">
     <section class="now" aria-label="플레이어">
-      <div class="now-label" id="nowLabel">-</div>
+      <div class="now-label" id="nowLabel"></div>
       <div class="now-title" id="nowTitle">절을 골라 주세요</div>
       <input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="재생 위치">
       <div class="time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
@@ -53,7 +57,7 @@
   </div>
   <audio id="audio" preload="metadata"></audio>
 </main>
-<script src="read-playlist.js?v=1"></script>
+<script src="read-playlist.js?v=2"></script>
 <script src="player.js?v=3"></script>
 </body>
 </html>

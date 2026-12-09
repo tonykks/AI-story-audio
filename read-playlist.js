@@ -46,7 +46,7 @@ window.PLAYLIST = [
     "label": "6절",
     "title": "생태계의 확장. 세 회사의 두뇌를 빌려 쓰는 새로운 주역들, 커서와 젠스파크",
     "file": "audio-read/07_6절.m4a",
-    "duration": 435.9
+    "duration": 436.1
   },
   {
     "order": 7,
